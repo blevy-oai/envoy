@@ -54,3 +54,19 @@ index 15ceebe..4785d61 100644
          RUNTIME DESTINATION "${INSTALL_BIN_DIR}"
          ARCHIVE DESTINATION "${INSTALL_LIB_DIR}"
          LIBRARY DESTINATION "${INSTALL_LIB_DIR}" )
+
+diff --git a/gzguts.h b/gzguts.h
+index eba72085bb..0ca97021b2 100644
+--- a/gzguts.h
++++ b/gzguts.h
+@@ -30,6 +30,10 @@
+ #endif
+ #include <fcntl.h>
+ 
++#ifndef _WIN32
++#  include <unistd.h>
++#endif
++
+ #ifdef _WIN32
+ #  include <stddef.h>
+ #endif

@@ -350,6 +350,9 @@ envoy_cmake(
         "//conditions:default": ["-j1"],
     }),
     cache_entries = {
+        # CMake >= 4 removes compatibility with very old `cmake_minimum_required()`
+        # values used by upstream libevent. Allow configuration under newer CMake.
+        "CMAKE_POLICY_VERSION_MINIMUM": "3.5",
         "EVENT__DISABLE_OPENSSL": "on",
         "EVENT__DISABLE_MBEDTLS": "on",
         "EVENT__DISABLE_REGRESS": "on",
